@@ -3,15 +3,15 @@ const cors = require('cors');
 
 class Server {
   constructor() {
-        this.app = express();
-        this.port = process.env.PORT;
-        this.usuariosPath = '/api/usuarios';
-        //Middelware
-        this.middlewares();
-        //Rutas de la aplicacion
-        this.routes();
-        
-    }
+  this.app = express();
+  this.port = process.env.PORT || 3000;
+  this.usuariosPath = '/api/usuarios';
+  // Middleware
+  this.middlewares();
+  // Rutas de la aplicación
+  this.routes();
+}
+
 
 
   // Aquí se definen los middlewares

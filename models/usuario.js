@@ -31,6 +31,7 @@ const UsuarioSchema = Schema({
         default: false
     },
 });
+
 // esta funcion quita los campos __v y password y el resto los almacena en variable usuario
 UsuarioSchema.methods.toJSON = function(){
     const { __v, password, ...usuario } = this.toObject();
@@ -38,4 +39,3 @@ UsuarioSchema.methods.toJSON = function(){
 }
 
 module.exports = model('Usuario', UsuarioSchema);
-

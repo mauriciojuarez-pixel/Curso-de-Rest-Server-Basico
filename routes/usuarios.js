@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const { check } = require('express-validator');
-const { esRoleValido } = require('../helpers/db-validators');
+const { esRoleValido, emailExiste, existeUsuarioPorId } = require('../helpers/db-validators');
+
 const Role = require('../models/role');
 
 const { validarCampos } = require('../middlewares/validar-campos');
@@ -12,7 +13,15 @@ require('../controller/usuarios');
 const router = Router();
 
 router.get('/', usuariosGet )
-router.put('/:id', usuariosPut );
+
+router.put('/:id', [
+    check('id', 'No es un ID valido ').isMongoId(),
+    check('id').custom(existeUsuarioPorId),
+    check('rol').custom(esRoleValido),
+    validarCampos
+], usuariosPut);
+
+
 
 router.post('/', [
     check('nombre', 'El Nombre es obligatorio').not().isEmpty(),
@@ -26,7 +35,12 @@ router.post('/', [
 
 
 
-router.delete('/', usuariosDelete );
+router.delete('/:id', [
+    check('id', 'No es un ID valido').isMongoId(),
+    check('id').custom(existeUsuarioPorId),
+    validarCampos
+], usuariosDelete);
+
 router.patch('/', usuariosPatch );
 
 module.exports = router;

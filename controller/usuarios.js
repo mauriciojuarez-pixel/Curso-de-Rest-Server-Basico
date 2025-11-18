@@ -85,19 +85,23 @@ const usuariosPost = async(req, res = response) => {
 }
 
 
-const usuariosDelete = async (req, res = response) => {
+const usuariosDelete = async(req, res = response) => {
+
     const { id } = req.params;
+    const uid = req.uid;
 
-    // Borrado físico (elimina el documento completamente de la BD)
-    // const usuario = await Usuario.findByIdAndDelete(id);
-
-    // Borrado lógico (solo cambia el estado del usuario a false)
+    // borrado lógico
     const usuario = await Usuario.findByIdAndUpdate(id, { estado: false });
 
+    // obtener al usuario autenticado (el que hizo la petición)
+    const usuarioAutenticado = await Usuario.findById(uid);
+
+    // imprimir el usuario (borrado) y el autenticado
     res.json({
-        usuario
+        usuario,
+        usuarioAutenticado
     });
-};
+}
 
 
 

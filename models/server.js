@@ -5,10 +5,13 @@ const { dbConnection } = require('../database/config');
 class Server {
     constructor() {
         this.app = express();
-        this.port = process.env.PORT;
-        this.usuariosPath = '/api/usuarios';
+        // define el puerto
+        this.port = process.env.PORT || 3000;
 
-        // Llamada a conectarDB
+        this.usuariosPath = '/api/usuarios';
+        this.authPath = '/api/auth';
+
+        // llamada a conectarDB
         this.conectarDB();
 
         // Middlewares
@@ -17,6 +20,7 @@ class Server {
         // Rutas de la aplicación
         this.routes();
     }
+
 
     async conectarDB() {
         await dbConnection();
@@ -36,8 +40,10 @@ class Server {
 
     // Rutas
     routes() {
+        this.app.use(this.authPath, require('../routes/auth'));
         this.app.use(this.usuariosPath, require('../routes/usuarios'));
     }
+
 
     // Método para levantar el servidor
     listen() {
